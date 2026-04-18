@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bus Booking UI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="search-bar">
+
+  <!-- From -->
+  <div class="field">
+    <label>Leaving From</label>
+    <input type="text" id="from" placeholder="Enter city">
+  </div>
+
+  <!-- Swap Button -->
+  <div class="swap" onclick="swapLocations()">⇄</div>
+
+  <!-- To -->
+  <div class="field">
+    <label>Going To</label>
+    <input type="text" id="to" placeholder="Enter destination">
+  </div>
+
+  <!-- Date -->
+  <div class="field">
+    <label>Departure</label>
+    <input type="date" id="date">
+  </div>
+
+  <!-- Quick Buttons -->
+  <div class="quick">
+    <button onclick="setToday()">Today</button>
+    <button onclick="setTomorrow()">Tomorrow</button>
+  </div>
+
+  
+<button class="search-btn" onclick="searchBus()">Search →</button>
+</div>
+
+<!-- Result -->
+<div id="result"></div>
+<div class="container">
+
+    <!-- Offers Section -->
+    <h2>Bus Booking Discount Offers</h2>
+
+    <div class="offers">
+      <div class="offer-card blue">
+        <div>Super Offer</div>
+        <div>Grab 40% OFF</div>
+        <div class="code">SUPER40</div>
+      </div>
+
+      <div class="offer-card orange">
+        <div>Great Indian Sale</div>
+        <div>20% OFF</div>
+        <div class="code">SALE</div>
+      </div>
+
+      <div class="offer-card pink">
+        <div>First Booking</div>
+        <div>15% OFF</div>
+        <div class="code">ABHIFIRST</div>
+      </div>
+
+      <div class="offer-card purple">
+        <div>Bank Offer</div>
+        <div>Save ₹200</div>
+        <div class="code">BUSAU200</div>
+      </div>
+    </div>
+
+    <!-- Why Choose Section -->
+    <div class="why">
+      <h2>Why Choose AbhiBus for Bus Ticket Booking?</h2>
+
+      <p>
+        Experience the next generation of travel with India's top-rated bus booking platform.
+        Choose from thousands of routes and partners with a seamless and safe booking experience.
+      </p>
+
+      <div class="features">
+
+        <div class="feature-card">
+          <div class="icon">📍</div>
+          <div>
+            <h4>6,50,000+ Bus Routes</h4>
+            <p>Offering unmatched travel options</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">🚌</div>
+          <div>
+            <h4>6200+ Bus Partners</h4>
+            <p>From RTCs to private operators</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">⚡</div>
+          <div>
+            <h4>Fast Booking</h4>
+            <p>Quick and seamless experience</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">📞</div>
+          <div>
+            <h4>24/7 Support</h4>
+            <p>Always here to help you</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f6f8;
+    }
+
+    .container {
+      width: 90%;
+      margin: auto;
+      padding: 20px 0;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    /* OFFER CARDS */
+    .offers {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+    }
+
+    .offer-card {
+      min-width: 250px;
+      height: 130px;
+      border-radius: 12px;
+      color: white;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-weight: bold;
+    }
+
+    .blue { background: linear-gradient(135deg, #3a7bd5, #00d2ff); }
+    .orange { background: linear-gradient(135deg, #f7971e, #ffd200); }
+    .pink { background: linear-gradient(135deg, #ff7e5f, #feb47b); }
+    .purple { background: linear-gradient(135deg, #8e2de2, #4a00e0); }
+
+    .code {
+      background: white;
+      color: black;
+      padding: 5px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    /* WHY CHOOSE SECTION */
+    .why {
+      margin-top: 40px;
+    }
+
+    .why p {
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .icon {
+      font-size: 28px;
+    }
+
+    .feature-card h4 {
+      margin: 0;
+    }
+
+    .feature-card p {
+      margin: 5px 0 0;
+      font-size: 14px;
+      color: #666;
+    }
+    body {
+  font-family: Arial;
+  background: #f5f5f5;
+  padding: 40px;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field label {
+  font-size: 12px;
+  color: gray;
+}
+
+.field input {
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.swap {
+  cursor: pointer;
+  font-size: 20px;
+  padding: 10px;
+}
+
+.quick button {
+  padding: 5px 10px;
+  border: none;
+  background: #eee;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.search-btn {
+  background: #e35d5b;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#result {
+  margin-top: 30px;
+  font-size: 18px;
+}
+</style>
+<script>
+    function swapLocations() {
+  let from = document.getElementById("from");
+  let to = document.getElementById("to");
+
+  let temp = from.value;
+  from.value = to.value;
+  to.value = temp;
+}
+
+function setToday() {
+  let today = new Date().toISOString().split("T")[0];
+  document.getElementById("date").value = today;
+}
+
+function setTomorrow() {
+  let tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  document.getElementById("date").value = tomorrow.toISOString().split("T")[0];
+}
+
+function searchBus() {
+  let from = document.getElementById("from").value;
+  let to = document.getElementById("to").value;
+  let date = document.getElementById("date").value;
+
+  if (!from || !to || !date) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  document.getElementById("result").innerHTML = `
+    🔍 Searching buses...<br><br>
+    📍 ${from} → ${to} <br>
+    📅 ${date}
+  `;
+}
+function searchBus() {
+  let from = document.getElementById("from").value;
+  let to = document.getElementById("to").value;
+  let date = document.getElementById("date").value;
+
+  // validation
+  if (!from || !to || !date) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  // OPTIONAL: store data for next page
+  localStorage.setItem("from", from);
+  localStorage.setItem("to", to);
+  localStorage.setItem("date", date);
+
+  // 🔥 redirect to next page
+  window.location.href = "bus1.html";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shamik Event</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Banner -->
+    <div class="banner">
+        <img src="https://picsum.photos/900/400?comedy">
+    </div>
+
+    <!-- Title -->
+    <h1>Pratyush Chaubey Live</h1>
+
+    <!-- Info -->
+    <div class="info">
+
+        <div class="info-box">
+            📍 The comedy Theatre, Hyderabad
+        </div>
+
+        <div class="info-box">
+            📅 Sat, Apr 26 at 7:00 PM
+        </div>
+
+    </div>
+
+    <!-- Tickets Section -->
+    <div class="tickets">
+
+        <h2>Tickets</h2>
+
+        <button class="sell-btn" onclick="sellTickets()">
+            Sell tickets
+        </button>
+
+    </div>
+
+<!-- Ticket Alerts -->
+<div class="alert-box">
+    <div class="alert-left">
+        🔔
+        <div>
+            <h3>Ticket Alerts</h3>
+            <p>Be the first to know when a ticket becomes available</p>
+        </div>
+    </div>
+
+    <label class="switch">
+        <input type="checkbox" onclick="toggleAlert(this)">
+        <span class="slider"></span>
+    </label>
+</div>
+
+<!-- No Tickets -->
+<div class="no-tickets">
+    No tickets available!
+</div>
+
+<!-- Sell Tickets Box -->
+<div class="sell-box">
+    <div>
+        <h3>Looking to sell your tickets?</h3>
+        <p>List your tickets now and sell them fast.</p>
+
+        <button class="sell-btn" onclick="sellTickets()">
+            Sell tickets
+        </button>
+    </div>
+
+    <div class="emoji">🤔</div>
+</div>
+</div>
+<style>
+    body {
+    font-family: Arial;
+    margin: 0;
+    background: #f5f5f5;
+}
+
+/* Container */
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Banner */
+.banner img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+/* Title */
+h1 {
+    margin: 20px 0;
+    font-size: 32px;
+}
+
+/* Info */
+.info {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.info-box {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Tickets */
+.tickets {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sell-btn {
+    background: #ff2c55;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Alert Box */
+.alert-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 30px;
+}
+
+.alert-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Toggle Switch */
+.switch {
+    position: relative;
+    width: 50px;
+    height: 25px;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    background: #ccc;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.slider:before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    top: 2.5px;
+    left: 3px;
+    transition: 0.3s;
+}
+
+input:checked + .slider {
+    background: #ff2c55;
+}
+
+input:checked + .slider:before {
+    transform: translateX(24px);
+}
+
+/* No Tickets */
+.no-tickets {
+    margin-top: 20px;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* Sell Box */
+.sell-box {
+    margin-top: 30px;
+    background: #f9eaea;
+    padding: 25px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sell-box p {
+    color: #555;
+}
+
+/* Emoji */
+.emoji {
+    font-size: 40px;
+}
+</style>
+
+<script>
+    function sellTickets() {
+    alert("Redirecting to sell tickets page...");
+}
+
+function toggleAlert(el) {
+    if (el.checked) {
+        alert("Ticket alerts enabled 🔔");
+    } else {
+        alert("Ticket alerts disabled");
+    }
+}
+
+function sellTickets() {
+    alert("Redirecting to sell tickets page...");
+}
+</script>
+</body>
+</html>

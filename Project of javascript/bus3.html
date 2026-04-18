@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Page</title>
+  <link rel="stylesheet" href="booking.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- LEFT SECTION -->
+  <div class="left">
+
+    <!-- Trip Details -->
+    <div class="card">
+      <h3>Trip Details</h3>
+
+      <div class="trip">
+        <div>
+          <strong>Hyderabad</strong><br>
+          20 Apr 2026, 16:00
+        </div>
+
+        <div class="duration">31h 25m</div>
+
+        <div>
+          <strong>Vijayawada</strong><br>
+          21 Apr 2026, 23:25
+        </div>
+      </div>
+
+      <p>NueGo - AC Seater Electric (2+2)</p>
+    </div>
+
+    <!-- Contact Details -->
+    <div class="card">
+      <h3>Contact Details</h3>
+
+      <input type="text" placeholder="Phone Number" id="phone">
+      <input type="email" placeholder="Email ID" id="email">
+    </div>
+
+    <!-- Passenger Details -->
+    <div class="card">
+      <h3>Passenger Details</h3>
+
+      <div id="passengers"></div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT SECTION -->
+  <div class="right">
+    <div class="card">
+      <h3>Fare Details</h3>
+      <p>Total Fare: ₹<span id="fare">0</span></p>
+      <h2>Total: ₹<span id="total">0</span></h2>
+    </div>
+
+    <button onclick="payNow()">Continue to Pay</button>
+  </div>
+
+</div>
+<style>
+    body {
+  font-family: Arial;
+  background: #f4f4f4;
+}
+
+.container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+.left {
+  width: 65%;
+}
+
+.right {
+  width: 30%;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
+
+.trip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.duration {
+  background: #eee;
+  padding: 5px 10px;
+  border-radius: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.passenger {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.passenger input {
+  flex: 1;
+}
+
+.gender {
+  display: flex;
+  gap: 5px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #d84e55;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 10px;
+}
+</style>
+<script>
+    // Get selected seats from previous page
+let selectedSeats = JSON.parse(localStorage.getItem("seats")) || [1];
+let pricePerSeat = 500;
+
+const passengerDiv = document.getElementById("passengers");
+
+// Generate passenger inputs
+selectedSeats.forEach(seat => {
+  let div = document.createElement("div");
+  div.classList.add("passenger");
+
+  div.innerHTML = `
+    <span>Seat ${seat}</span>
+    <input type="text" placeholder="Name">
+    <input type="number" placeholder="Age">
+    <div class="gender">
+      <button onclick="selectGender(this)">M</button>
+      <button onclick="selectGender(this)">F</button>
+    </div>
+  `;
+
+  passengerDiv.appendChild(div);
+});
+
+// Update fare
+let total = selectedSeats.length * pricePerSeat;
+document.getElementById("fare").innerText = total;
+document.getElementById("total").innerText = total;
+
+// Gender selection
+function selectGender(btn) {
+  let buttons = btn.parentElement.querySelectorAll("button");
+  buttons.forEach(b => b.style.background = "#eee");
+  btn.style.background = "pink";
+}
+
+// Payment
+function payNow() {
+  let phone = document.getElementById("phone").value;
+  let email = document.getElementById("email").value;
+
+  if (!phone || !email) {
+    alert("Fill contact details");
+    return;
+  }
+
+  alert("Proceeding to payment ₹" + total);
+}
+function payNow() {
+  let phone = document.getElementById("phone").value;
+  let email = document.getElementById("email").value;
+
+  // validation
+  if (!phone || !email) {
+    alert("Please fill contact details");
+    return;
+  }
+
+  // OPTIONAL: save details
+  localStorage.setItem("phone", phone);
+  localStorage.setItem("email", email);
+
+  // also keep total amount if not already stored
+  let total = document.getElementById("total").innerText;
+  localStorage.setItem("total", total);
+
+  // 🔥 redirect to payment page
+  window.location.href = "buspay.html";
+}
+</script>
+</body>
+</html>

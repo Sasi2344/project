@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment</title>
+  <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Fare Summary -->
+  <div class="left">
+    <h2>Fare Summary</h2>
+    <h3>Amount: ₹<span id="amount">0</span></h3>
+
+    <button onclick="payWithPhonePe()">Pay with PhonePe</button>
+
+    <h3>OR Scan QR</h3>
+    <canvas id="qr"></canvas>
+  </div>
+
+  <!-- Right -->
+  <div class="right">
+    <h3>Payment Status</h3>
+    <p id="status">Waiting for payment...</p>
+
+    <button id="downloadBtn" onclick="downloadTicket()" style="display:none;">
+      Download Ticket 🎟️
+    </button>
+  </div>
+
+</div>
+<style>
+    body {
+  font-family: Arial;
+  background: #f4f4f4;
+}
+
+.container {
+  display: flex;
+  padding: 20px;
+  gap: 20px;
+}
+
+.left, .right {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 50%;
+}
+
+button {
+  padding: 12px;
+  margin-top: 10px;
+  background: #5f259f;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script>
+    let amount = localStorage.getItem("amount") || 477;
+document.getElementById("amount").innerText = amount;
+
+// UPI ID (change this)
+let upiID = "yourupi@okaxis";
+let name = "Bus Booking";
+
+// UPI payment link
+let upiLink = `upi://pay?pa=${upiID}&pn=${name}&am=${amount}&cu=INR`;
+
+// Generate QR automatically
+QRCode.toCanvas(document.getElementById("qr"), upiLink);
+
+// PhonePe / UPI open
+function payWithPhonePe() {
+  window.location.href = upiLink;
+}
+
+// Simulate payment success
+setTimeout(() => {
+  document.getElementById("status").innerText = "✅ Payment Successful";
+  document.getElementById("downloadBtn").style.display = "block";
+}, 5000);
+
+// Download ticket
+function downloadTicket() {
+  let content = `
+    BUS TICKET
+    -------------------------
+    Route: Hyderabad → Vijayawadan
+    Seats: ${localStorage.getItem("seats")}
+    Amount Paid: ₹${amount}
+    Status: CONFIRMED
+  `;
+
+  let blob = new Blob([content], { type: "text/plain" });
+  let link = document.createElement("a");
+
+  link.href = URL.createObjectURL(blob);
+  link.download = "ticket.txt";
+  link.click();
+}
+</script>
+
+</body>
+</html>

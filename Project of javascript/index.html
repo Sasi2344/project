@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Page</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+    }
+
+    /* Navbar */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background: white;
+    }
+
+    .logo {
+        color: #ff2c55;
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    .nav-left, .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .location {
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .btn {
+        padding: 10px 18px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .primary {
+        background: #ff2c55;
+        color: white;
+    }
+
+    .secondary {
+        background: white;
+        border: 1px solid #ddd;
+    }
+
+    /* Hero Section */
+    .hero {
+        text-align: center;
+        margin-top: 80px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .highlight {
+        color: #ff2c55;
+    }
+
+    .search-box {
+        margin-top: 30px;
+    }
+
+    .search-box input {
+        width: 350px;
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        font-size: 16px;
+    }
+
+    /* Dark Section */
+    .dark-section {
+        background: #0c0c0c;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 80px 60px;
+        margin-top: 60px;
+    }
+
+    .dark-left {
+        max-width: 550px;
+    }
+
+    .badge {
+        background: #1a1a1a;
+        padding: 8px 14px;
+        border-radius: 20px;
+        display: inline-block;
+        margin-bottom: 20px;
+    }
+
+    .yellow {
+        color: #e6ff00;
+        font-weight: bold;
+    }
+
+    .subtext {
+        color: #aaa;
+        margin: 20px 0;
+    }
+
+    .dark-buttons {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-dark-primary {
+        background: #ff2c55;
+        color: white;
+        padding: 12px 22px;
+        border-radius: 10px;
+        border: none;
+    }
+
+    .btn-dark-secondary {
+        background: #eee;
+        padding: 12px 22px;
+        border-radius: 10px;
+        border: none;
+    }
+
+    .dark-right {
+        background: #eaeaea;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+    }
+
+    .circle {
+        width: 100px;
+        height: 100px;
+        background: #ff2c55;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+        margin: auto;
+    }
+
+    .tag {
+        background: #d4f5e9;
+        color: #0a8f6a;
+        padding: 8px 12px;
+        border-radius: 20px;
+        margin-top: 15px;
+        display: inline-block;
+    }
+    /* Events Section */
+.events-section {
+    padding: 60px;
+    background: #f5f5f5;
+}
+
+.events-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.events-header h2 {
+    font-size: 32px;
+}
+
+.view-btn {
+    background: #ff2c55;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Center the cards */
+.cards {
+    display: flex;
+    justify-content: center;   /* center horizontally */
+    align-items: stretch;      /* equal height */
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* Equal size cards */
+.card {
+    width: 400px;
+    height: 380px;             /* fixed height for all cards */
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+}
+
+/* Ensure image same size */
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Make content take equal space */
+.card-content {
+    padding: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.card-btn {
+    margin-top: 10px;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    background: #ff2c55;
+    color: white;
+    cursor: pointer;
+}
+.card-btn1 {
+    margin-top: 10px;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    background: #ff2c55;
+    color: white;
+    cursor: pointer;
+}
+.card-btn2 {
+    margin-top: 10px;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    background: #ff2c55;
+    color: white;
+    cursor: pointer;
+}
+/* Resale Section */
+.resale-section {
+    padding: 60px;
+    background: #f5f5f5;
+}
+
+.resale-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.resale-header h2 {
+    font-size: 32px;
+}
+
+.resale-btn {
+    background: #ff2c55;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Resale Cards */
+.resale-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.resale-card {
+    width: 300px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.resale-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.resale-content {
+    padding: 15px;
+}
+
+.resale-title {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.resale-info {
+    font-size: 14px;
+    color: #666;
+    margin: 5px 0;
+}
+
+/* Bottom Banner */
+.resale-banner {
+    margin-top: 40px;
+    background: #eee;
+    padding: 25px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sell-btn {
+    background: #ff2c55;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.card-btn3 {
+    margin-top: 10px;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    background: #ff2c55;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* Hover effect (optional but recommended) */
+.card-btn3:hover {
+    background: #e6003c;
+}
+.card {
+    width: 300px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-direction: column;
+}
+
+.card-content {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Push button to bottom */
+.card-btn {
+    margin-top: auto;
+}
+
+.testimonial-section h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+}
+
+.highlight-text {
+    color: #ff2c55;
+}
+
+/* Cards Layout */
+.testimonial-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* Individual Card */
+.testimonial-card {
+    width: 320px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* Profile */
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.name {
+    font-weight: bold;
+}
+
+.username {
+    font-size: 13px;
+    color: #777;
+}
+
+/* Text */
+.testimonial-text {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+}
+
+.link {
+    color: #0077cc;
+    cursor: pointer;
+}
+.testimonial-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: auto;
+}
+/* CTA Section */
+.cta-section {
+    background: #f3eaea;
+    margin: 150px;
+    padding: 100px 50px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cta-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.cta-circle {
+    width: 80px;
+    height: 80px;
+    background: #ff2c55;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+}
+
+.cta-text h2 {
+    margin: 0;
+}
+
+.cta-text p {
+    margin: 5px 0;
+    color: #555;
+}
+
+.cta-btn {
+    background: #ff2c55;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Footer */
+.footer {
+    background: #0c0c0c;
+    color: white;
+    padding: 60px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.footer-col {
+    min-width: 200px;
+    margin-bottom: 20px;
+}
+
+.footer h3 {
+    margin-bottom: 15px;
+}
+
+.footer p, .footer a {
+    color: #ccc;
+    text-decoration: none;
+    display: block;
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+.footer a:hover {
+    color: white;
+}
+/* Bottom Copyright */
+.footer-bottom {
+    background: #0c0c0c;
+    color: #aaa;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+    border-top: 1px solid #222;
+}
+/* Inputs */
+.input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* Submit Button */
+.submit-btn {
+    width: 100%;
+    padding: 10px;
+    background: #ff2c55;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+/* Back Link */
+.back {
+    margin-top: 10px;
+    color: #007bff;
+    cursor: pointer;
+}
+/* Modal Background */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+/* Modal Box */
+.modal-content {
+    background: white;
+    width: 400px;
+    margin: 8% auto;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    position: relative;
+}
+
+/* Close Button */
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Logo */
+.logo {
+    color: #ff2c55;
+}
+
+/* Buttons */
+.google-btn {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+}
+
+.email-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+}
+
+/* Divider */
+.divider {
+    margin: 15px 0;
+    color: gray;
+}
+.ticket-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 40px;
+}
+
+.ticket-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.ticket-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.ticket-card i {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+/* Colors */
+.bus { color:#ff7a00; }
+.movie { color:#ff2c55; }
+.ipl { color:#2c6cff; }
+.train { color:#7a3cff; }
+.flight { color:#ff4d4d; }
+
+</style>
+</head>
+<body>
+    <div id="loginModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal()">×</span>
+
+        <h2 class="logo">TAKE MY TICKETS</h2>
+
+        <!-- MAIN OPTIONS -->
+        <div id="mainOptions">
+            <h3>Login or Sign up</h3>
+
+            <button class="google-btn" onclick="googleLogin()">
+                Sign in with Google
+            </button>
+
+            <div class="divider">or</div>
+
+            <button class="email-btn" onclick="showEmailForm()">
+                Continue with email
+            </button>
+        </div>
+
+        <!-- EMAIL FORM -->
+        <div id="emailForm" style="display:none;">
+            <h3>Email Login</h3>
+
+            <input type="email" placeholder="Enter email" class="input">
+            <input type="password" placeholder="Enter password" class="input">
+
+            <button class="submit-btn">Login</button>
+
+            <p class="back" onclick="goBack()">← Back</p>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="nav-left">
+        <div class="logo">TAKE MY TICKETS</div>
+        <div class="location" onclick="changeLocation()">📍 Hyderabad ▼</div>
+    </div>
+
+    <div class="nav-right">
+        <span>Re-sell tickets</span>
+        <button class="btn primary" onclick="goToPage()">List your event</button>
+        <button class="btn secondary" onclick="openModal()">Login/Signup</button>
+    </div>
+</div>
+<div class="ticket-container">
+
+  <div class="ticket-card" onclick="goToBusPage()">
+  <i class="fa fa-bus bus"></i>
+  <h3>Bus Ticket</h3>
+  <p>Book your bus journey easily</p>
+</div>
+
+  <div class="ticket-card" onclick="openModal()">
+    <i class="fa fa-film movie"></i>
+    <h3>Movie Ticket</h3>
+    <p>Watch latest movies</p>
+  </div>
+
+  <div class="ticket-card" onclick="openModal()">
+    <i class="fa fa-baseball-ball ipl"></i>
+    <h3>IPL Ticket</h3>
+    <p>Enjoy cricket matches</p>
+  </div>
+
+  <div class="ticket-card" onclick="openModal()">
+    <i class="fa fa-train train"></i>
+    <h3>Train Ticket</h3>
+    <p>Travel across cities</p>
+  </div>
+
+  <div class="ticket-card" onclick="openModal()">
+    <i class="fa fa-plane flight"></i>
+    <h3>Flight Ticket</h3>
+    <p>Book your flights</p>
+  </div>
+
+</div>
+<!-- Hero Section -->
+<div class="hero">
+    <h1>
+        We bring you the <br>
+        <span class="highlight">hottest events</span> in town!
+    </h1>
+
+    <div class="search-box">
+        <input type="text" id="search" placeholder="🔍 Search by event">
+    </div>
+</div>
+
+<!-- Dark Section -->
+<div class="dark-section">
+    <div class="dark-left">
+        <div class="badge">✨ NEW Event ticketing platform</div>
+
+        <h2>
+            Create Events and Sell Tickets 
+            <span class="yellow">Free</span> for the 
+            <span class="yellow">First 100 Organizers</span>
+        </h2>
+
+        <p class="subtext">
+            Simple setup. Fast payouts. No hidden charges.
+        </p>
+
+        <div class="dark-buttons">
+            <button class="btn-dark-primary" onclick="bookCall()">Book a Call</button>
+            <button class="btn-dark-secondary">List your event</button>
+        </div>
+    </div>
+
+    <div class="dark-right">
+        <div class="circle">₹</div>
+        <div class="tag">Event organizers, look no further!</div>
+    </div>
+    </div>
+
+
+<!-- Events Section -->
+<div class="events-section">
+
+    <div class="events-header">
+        <h2>Popular events around you</h2>
+        <a href="./sasi.html" class="view-btn">
+    View more events
+</a>
+    </div>
+
+    <div class="cards">
+
+
+
+        <!-- Card 1 -->
+        <div class="card">
+            <div class="card-wrapper">
+                <span class="price">₹1600 onwards</span>
+                <img src="https://picsum.photos/300/200?1">
+                <div class="date-box">
+                    <div>JUN <strong>5</strong></div>
+                    
+                </div>
+            </div>
+
+            <div class="card-content">
+                <div class="card-title">The Mist Festival</div>
+                <div class="card-info">🕒Jun 5, 5:00 PM</div>
+                <div class="card-info">📍 Phi Ro Sha Resort</div>
+                <button class="card-btn" onclick="bookEvent('The Mist Festival')">
+        Book Now
+    </button>
+    </div>
+    </div>
+        
+
+        <!-- Card 2 -->
+        <div class="card">
+            <div class="card-wrapper">
+                <span class="price">₹299 onwards</span>
+                <img src="https://picsum.photos/300/200?2">
+                <div class="date-box">
+                    <div> MAY <strong>2</strong></div>
+                    
+                </div>
+            </div>
+
+            <div class="card-content">
+                <div class="card-title">Creators Meet-Up 2026</div>
+                <div class="card-info">🕒 May 2, 10:00 AM</div>
+                <div class="card-info">📍 AIMS Institutes</div>
+                <button class="card-btn" onclick="bookEvent('Creators Meet-Up 2026')">
+        Book Now
+    </button>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+            <div class="card-wrapper">
+                <span class="price">₹299 onwards</span>
+                <img src="https://picsum.photos/300/200?3">
+                <div class="date-box">
+                    <div>APR <strong>30</strong></div>
+                    
+                </div>
+            </div>
+
+            <div class="card-content">
+                <div class="card-title">Imperial Spotlight</div>
+                <div class="card-info">🕒 Apr 30, 5:00 PM</div>
+                <div class="card-info">📍 Mumbai Auditorium</div>
+                <button class="card-btn1" onclick="bookEvent('Imperial Spotlight')">
+        Book Now
+    </button>
+            </div>
+        </div>
+
+    <!-- Resale Section -->
+<div class="resale-section">
+
+    <div class="resale-header">
+        <h2>Verified Resale tickets! 🔥</h2>
+        <button class="resale-btn">View more resale events</button>
+    </div>
+
+    <div class="resale-cards">
+
+        <!-- Card 1 -->
+        <div class="resale-card">
+            <img src="https://picsum.photos/300/200?4">
+            <div class="resale-content">
+                <div class="resale-title">Shamik Chakrabarti Live</div>
+                <div class="resale-info">🕒 Apr 18, 7:30 PM</div>
+                <div class="resale-info">📍 The Comedy Theatre</div>
+                <button class="card-btn" onclick="bookEvent2('Creators Meet-Up 2026')">
+    Book Now
+</button>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="resale-card">
+            <img src="https://picsum.photos/300/200?5">
+            <div class="resale-content">
+                <div class="resale-title">Harris Jayaraj Live</div>
+                <div class="resale-info">🕒 Apr 26, 5:00 PM</div>
+                <div class="resale-info">📍 Boulder Hills</div>
+                <button class="card-btn" onclick="bookEvent('Creators Meet-Up 2026')">
+    Book Now
+</button>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="resale-card">
+            <img src="https://picsum.photos/300/200?6">
+            <div class="resale-content">
+                <div class="resale-title">Pratyush Chaubey Live</div>
+                <div class="resale-info">🕒 Apr 26, 7:00 PM</div>
+                <div class="resale-info">📍 The Comedy Theatre</div>
+                <button class="card-btn" onclick="bookEvent1('Creators Meet-Up 2026')">
+    Book Now
+</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Banner -->
+    <div class="resale-banner">
+        <div>
+            <strong>Got extra tickets to an event?</strong><br>
+            <span>List them now to find buyers soon.</span>
+        </div>
+
+        <button class="sell-btn" onclick="bookEvent3()">
+  Sell tickets now
+</button>
+    </div>
+
+</div>
+
+
+    <!-- Testimonial Section -->
+<div class="testimonial-section">
+
+    <h2>
+        Echoes of excitement: Our fans 
+        <span class="highlight-text">spread the word</span>
+    </h2>
+
+    <div class="testimonial-cards">
+
+        <!-- Card 1 -->
+        <div class="testimonial-card">
+            <div class="profile">
+                <img src="https://i.pravatar.cc/40?img=1">
+                <div>
+                    <div class="name">Sreenivas</div>
+                    <div class="username">@i_sreenivas</div>
+                </div>
+            </div>
+
+            <div class="testimonial-text">
+                Would’ve sent the link of TakeMyTickets to at least 100 people this week.<br><br>
+                Go get last minute resale tickets at 
+                <span class="link">takemytickets.com</span>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="testimonial-card">
+            <div class="profile">
+                <img src="https://i.pravatar.cc/40?img=2">
+                <div>
+                    <div class="name">MJ</div>
+                    <div class="username">@thaumaturgist77</div>
+                </div>
+            </div>
+
+            <div class="testimonial-text">
+                This site works like a charm. Got tickets for 
+                <span class="link">@arrahman</span> concert.<br>
+                <span class="link">@takemy_tickets</span>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="testimonial-card">
+            <div class="profile">
+                <img src="https://i.pravatar.cc/40?img=3">
+                <div>
+                    <div class="name">Arun</div>
+                    <div class="username">@arunsreenath</div>
+                </div>
+            </div>
+
+            <div class="testimonial-text">
+                Randomly got to know about this site.<br><br>
+                Got connected with genuine people and smoothly sold my tickets 🔥
+            </div>
+        </div>
+        <div class="testimonial-card">
+    <div class="profile">
+        <img src="https://i.pravatar.cc/40?img=4">
+        <div>
+            <div class="name">cranberrygin</div>
+            <div class="username">@beef_parotttaa</div>
+        </div>
+    </div>
+    <div class="testimonial-text">
+        <span class="mention">takemytickets.co.in</span> is a lifesaver 😭❤️<br><br>
+        Just bought ARR concert tickets. Hassle free, transparent process ❤️
+    </div>
+</div>
+    <!-- Card 5 -->
+<div class="testimonial-card">
+    <div class="profile">
+        <img src="https://i.pravatar.cc/40?img=5">
+        <div>
+            <div class="name">Kick</div>
+            <div class="username">@sd_ganesh</div>
+        </div>
+    </div>
+
+    <div class="testimonial-text">
+        <span class="mention">@takemy_tickets</span> Thank you very much.<br>
+        Got tickets at actual selling price. Genuine seller!
+    </div>
+</div>
+<!-- Card 6 -->
+<div class="testimonial-card">
+    <div class="profile">
+        <img src="https://i.pravatar.cc/40?img=6">
+        <div>
+            <div class="name">Blueberry_Breezer</div>
+            <div class="username">@jasscrazy_15</div>
+        </div>
+    </div>
+
+    <div class="testimonial-text">
+        You can also list tickets on takemytickets website.
+    </div>
+</div>
+</div>
+
+</div>
+
+<!-- CTA Section -->
+<div class="cta-section">
+
+    <div class="cta-left">
+        <div class="cta-circle">₹</div>
+
+        <div class="cta-text">
+            <h2>List your event</h2>
+            <p>
+                Lowest fees and tailored features for your events. 
+                Partner with us and get your events listed.
+            </p>
+        </div>
+    </div>
+
+    <a href="./sell.html" class="view-btn">
+    sell tickets now
+</a>
+
+</div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+
+    <!-- Logo -->
+    <div class="footer-col">
+        <h2>TAKE MY TICKETS</h2>
+        <p>Supported by</p>
+        <p>Zoho for Startups</p>
+        <p>Microsoft for Startups</p>
+        <p>#startupindia</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-col">
+        <h3>Quick Links</h3>
+        <a href="#">Browse events</a>
+        <a href="#">Re-sell Tickets</a>
+        <a href="#">List your event</a>
+        <a href="#">Request an Event</a>
+        <a href="#">Scanner App</a>
+        <a href="#">Schedule a Call</a>
+    </div>
+
+    <!-- Organize Events -->
+    <div class="footer-col">
+        <h3>Organize Events</h3>
+        <a href="#">College Fests</a>
+        <a href="#">Workshops</a>
+        <a href="#">Concerts</a>
+        <a href="#">Community Events</a>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-col">
+        <h3>Company</h3>
+        <a href="#">Advertise</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Contact</a>
+        <a href="#">Refund Policy</a>
+    </div>
+
+    <!-- Social -->
+    <div class="footer-col">
+        <h3>Follow Us</h3>
+        <a href="#">LinkedIn</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+    </div>
+
+</div>
+
+
+<!-- Bottom Footer -->
+<div class="footer-bottom">
+    © 2025 Take My Tickets. All rights reserved.
+</div>
+</div>
+
+<script>
+function changeLocation() {
+    let city = prompt("Enter your city:");
+    if (city) {
+        document.querySelector(".location").innerHTML = "📍 " + city + " ▼";
+    }
+}
+
+function bookCall() {
+    alert("Booking feature coming soon!");
+}
+
+document.getElementById("search").addEventListener("keyup", function(e) {
+    console.log("Searching:", e.target.value);
+});
+const cards = document.querySelectorAll(".testimonial-card");
+
+cards.forEach(card => {
+    card.addEventListener("mouseenter", () => {
+        card.style.transform = "scale(1.05)";
+    });
+
+    card.addEventListener("mouseleave", () => {
+        card.style.transform = "scale(1)";
+    });
+});
+function listEvent() {
+    alert("Redirecting to event listing page...");
+}
+function openModal() {
+    document.getElementById("loginModal").style.display = "block";
+}
+
+function closeModal() {
+    document.getElementById("loginModal").style.display = "none";
+}
+
+/* Switch to email form */
+function showEmailForm() {
+    document.getElementById("mainOptions").style.display = "none";
+    document.getElementById("emailForm").style.display = "block";
+}
+
+/* Back to main */
+function goBack() {
+    document.getElementById("emailForm").style.display = "none";
+    document.getElementById("mainOptions").style.display = "block";
+}
+
+/* Google click */
+function googleLogin() {
+    alert("Google login coming soon!");
+}
+
+/* Close outside click */
+window.onclick = function(event) {
+    let modal = document.getElementById("loginModal");
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+function openNewPage() {
+    window.open("login.html", "_blank");
+}
+function bookEvent(eventName) {
+    // Encode event name for URL
+    const encoded = encodeURIComponent(eventName);
+
+    // Redirect to next page
+    window.location.href = "harri.html?event=" + encoded;
+}
+function bookEvent1(eventName) {
+    // Encode event name for URL
+    const encoded = encodeURIComponent(eventName);
+
+    // Redirect to next page
+    window.location.href = "prat.html?event=" + encoded;
+}
+function bookEvent2(eventName) {
+    // Encode event name for URL
+    const encoded = encodeURIComponent(eventName);
+
+    // Redirect to next page
+    window.location.href = "shami.html?event=" + encoded;
+}
+function bookEvent3() {
+  const timeNow = new Date().toISOString();
+  window.location.href = "sell.html?time=" + encodeURIComponent(timeNow);
+}
+function goToPage() {
+    window.location.href = "list.html";
+}
+function goToBusPage() {
+   // change to your page
+  window.location.href = "busimg.html";
+}
+
+</script>
+
+</body>
+</html>

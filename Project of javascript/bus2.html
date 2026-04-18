@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select Seats</title>
+  <link rel="stylesheet" href="seats.css">
+</head>
+<body>
+
+<h2>Select Your Seats</h2>
+
+<div class="bus">
+  <div class="driver">🛞</div>
+  <div id="seatContainer" class="seats"></div>
+</div>
+
+<!-- Selected Info -->
+<div class="info">
+  <p>Selected Seats: <span id="selectedSeats">None</span></p>
+  <p>Total Price: ₹<span id="total">0</span></p>
+</div>
+
+<button onclick="confirmBooking()">Confirm Booking</button>
+<style>
+    body {
+  font-family: Arial;
+  text-align: center;
+  background: #f4f4f4;
+}
+
+.bus {
+  background: white;
+  padding: 20px;
+  width: 350px;
+  margin: auto;
+  border-radius: 10px;
+}
+
+.seats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.seat {
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Types */
+.available { background: #ddd; }
+.selected { background: green; color: white; }
+.booked { background: gray; pointer-events: none; }
+.female { background: pink; }
+.male { background: lightblue; }
+
+.info {
+  margin-top: 20px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #d84e55;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+</style>
+<script>
+    const seatContainer = document.getElementById("seatContainer");
+let selectedSeats = [];
+let seatPrice = 500;
+
+// Create seats
+for (let i = 1; i <= 32; i++) {
+  let seat = document.createElement("div");
+  seat.classList.add("seat", "available");
+  seat.innerText = i;
+  seat.dataset.price = seatPrice;
+
+  // Random types (demo)
+  if (i % 7 === 0) seat.classList.add("booked");
+  if (i % 5 === 0) seat.classList.add("female");
+  if (i % 3 === 0) seat.classList.add("male");
+
+  seat.addEventListener("click", () => toggleSeat(seat, i));
+
+  seatContainer.appendChild(seat);
+}
+
+// Toggle selection
+function toggleSeat(seat, seatNo) {
+  if (seat.classList.contains("booked")) return;
+
+  if (seat.classList.contains("selected")) {
+    seat.classList.remove("selected");
+    selectedSeats = selectedSeats.filter(s => s !== seatNo);
+  } else {
+    seat.classList.add("selected");
+    selectedSeats.push(seatNo);
+  }
+
+  updateUI();
+}
+
+// Update UI
+function updateUI() {
+  document.getElementById("selectedSeats").innerText =
+    selectedSeats.length ? selectedSeats.join(", ") : "None";
+
+  document.getElementById("total").innerText =
+    selectedSeats.length * seatPrice;
+}
+
+// Confirm
+function confirmBooking() {
+  if (selectedSeats.length === 0) {
+    alert("Select at least one seat!");
+    return;
+  }
+
+  alert("Seats booked: " + selectedSeats.join(", "));
+}
+function confirmBooking() {
+  if (selectedSeats.length === 0) {
+    alert("Please select seats");
+    return;
+  }
+
+  // ✅ Save selected seats (important)
+  localStorage.setItem("seats", JSON.stringify(selectedSeats));
+
+  // OPTIONAL: save total price
+  let total = selectedSeats.length * 500;
+  localStorage.setItem("total", total);
+
+  // 🔥 Redirect to next page
+  window.location.href = "bus3.html";
+}
+</script>
+</body>
+</html>

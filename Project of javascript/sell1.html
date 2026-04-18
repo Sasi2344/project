@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sell Tickets UI</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f6f6f6;
+  margin: 0;
+}
+
+/* Progress bar */
+.progress {
+  height: 6px;
+  display: flex;
+}
+
+.progress div {
+  flex: 1;
+  margin: 0 5px;
+  background: #ddd;
+  border-radius: 10px;
+}
+
+.progress .active {
+  background: #ff2e63;
+}
+
+/* Container */
+.container {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+/* Title */
+h2 {
+  margin-bottom: 10px;
+}
+
+/* Card */
+.card {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-text {
+  font-weight: bold;
+}
+
+.card-sub {
+  font-size: 14px;
+  color: gray;
+}
+
+.close {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Platform buttons */
+.platforms {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.platform {
+  flex: 1;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  background: white;
+  transition: 0.2s;
+}
+
+.platform.active {
+  border: 2px solid black;
+}
+
+/* Footer buttons */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 50px;
+}
+
+.back {
+  color: black;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.next {
+  background: #ff2e63;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Progress -->
+<div class="progress">
+  <div class="active"></div>
+  <div></div>
+  <div></div>
+</div>
+
+<div class="container">
+
+  <h2>Sell your tickets quickly</h2>
+  <p>Which event are you selling tickets for?</p>
+
+  <!-- Event Card -->
+  <div class="card">
+    <div>
+      <div class="card-text">Pratyush Chaubey Live</div>
+      <div class="card-sub">Sun, Apr 26, 07:00 PM</div>
+    </div>
+    <div class="close" onclick="removeEvent()">✕</div>
+  </div>
+
+  <br><br>
+
+  <p>Which platform did you buy the tickets from?</p>
+
+  <!-- Platforms -->
+  <div class="platforms">
+    <div class="platform" onclick="selectPlatform(this)">
+        <a href="https://in.bookmyshow.com/explore/home/hyderabad" style="color: black; text-decoration: none;">BookMyShow App</a>
+    </div>
+    <div class="platform" onclick="selectPlatform(this)">
+        <a href="https://www.district.in/" style="color: black; text-decoration: none;">District App</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="back">Back</div>
+    <button class="next" onclick="goNext()">Next</button>
+  </div>
+
+</div>
+
+<script>
+let selectedPlatform = null;
+
+function selectPlatform(el) {
+  document.querySelectorAll('.platform').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  selectedPlatform = el.innerText;
+}
+
+function removeEvent() {
+  document.querySelector('.card').style.display = 'none';
+}
+
+function goNext() {
+  if (!selectedPlatform) {
+    alert("Please select a platform first!");
+    return;
+  }
+  alert("Selected Platform: " + selectedPlatform);
+}
+</script>
+
+</body>
+</html>

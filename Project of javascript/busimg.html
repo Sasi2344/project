@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bus Tickets</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button onclick="buyNewTicket()" style="padding:15px 30px; font-size:18px;">
+  ➕ Buy New Bus Ticket
+</button>
+
+<h2>Available Tickets</h2>
+
+<!-- Upload Section -->
+<div class="upload-box">
+  <input type="file" id="imageUpload">
+  <input type="number" id="priceInput" placeholder="Enter Price">
+  <button onclick="addTicket()">Add Ticket</button>
+</div>
+
+<!-- Ticket Container -->
+<div id="ticketContainer" class="container"></div><br>
+<br>
+<img src="https://assetscdn1.paytm.com/images/catalog/view_item/1942488/11154393438809164.jpg" width="400" height="200">
+<style>
+    body {
+  font-family: Arial;
+  background: #f4f4f4;
+  text-align: center;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  width: 200px;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  height: 120px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.price {
+  font-size: 18px;
+  color: green;
+  margin: 10px 0;
+}
+
+button {
+  padding: 8px 12px;
+  border: none;
+  background: #d84e55;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.upload-box {
+  margin-bottom: 20px;
+}
+</style>
+<script>
+    const container = document.getElementById("ticketContainer");
+
+// Demo tickets (multiple images)
+const demoTickets = [
+  { img: "https://img.freepik.com/premium-vector/movie-theater-ticket-isolated-white-background-vector-movie-popcornfestival-ticket_1137439-318.jpg?semt=ais_hybrid&w=740&q=80", price: 300 },
+  { img: "https://t3.ftcdn.net/jpg/15/47/22/94/360_F_1547229429_vpbOnZEH7UzxrjYddYioVGbjV7Z3Jogs.jpg", price: 450 },
+  { img: "https://www.shutterstock.com/image-vector/train-ticket-template-passenger-travel-260nw-2631026215.jpg", price: 500 }
+];
+
+// Load demo tickets
+demoTickets.forEach(t => createCard(t.img, t.price));
+
+// Create card
+function createCard(img, price) {
+  const card = document.createElement("div");
+  card.classList.add("card");
+
+  card.innerHTML = `
+    <img src="${img}">
+    <div class="price">₹${price}</div>
+    <button onclick="buyTicket(${price})">Buy Ticket</button>
+  `;
+
+  container.appendChild(card);
+}
+
+// Add uploaded ticket
+function addTicket() {
+  const file = document.getElementById("imageUpload").files[0];
+  const price = document.getElementById("priceInput").value;
+
+  if (!file || !price) {
+    alert("Upload image and enter price");
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    createCard(e.target.result, price);
+  };
+  reader.readAsDataURL(file);
+}
+
+// Buy action
+function buyTicket(price) {
+  localStorage.setItem("amount", price);
+  alert("Ticket Selected ₹" + price);
+
+  // Go to next page
+  window.location.href = "payment.html";
+}
+function buyTicket(price) {
+  // Save price in browser
+  localStorage.setItem("ticketPrice", price);
+
+  // Redirect to next page
+  window.location.href = "buspay.html";
+}
+function buyNewTicket() {
+  // Clear old data
+  localStorage.clear();
+
+  // Reload page
+  window.location.href = "bus.html";
+}
+</script>
+</body>
+</html>

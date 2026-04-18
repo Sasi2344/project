@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ticket Cards</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+  margin:0;
+  background:#f5f5f7;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* GRID */
+.container{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap:25px;
+  padding:40px;
+}
+
+/* CARD */
+.card{
+  background:white;
+  padding:30px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+  transition:0.3s;
+  cursor:pointer;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+.icon{
+  font-size:45px;
+  margin-bottom:15px;
+}
+
+/* COLORS */
+.bus{ color:#ff7a00; }
+.movie{ color:#ff2c6d; }
+.ipl{ color:#2c6cff; }
+.train{ color:#7a3cff; }
+.flight{ color:#ff4d4d; }
+
+.card h2{
+  margin-bottom:10px;
+}
+
+.card p{
+  color:#666;
+}
+
+.active{
+  border:2px solid #00c853;
+  background:#e8f5e9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card" onclick="selectCard(this)">
+    <div class="icon bus"><i class="fa fa-bus"></i></div>
+    <h2>Bus Ticket</h2>
+    <p>Book your bus journey easily</p>
+  </div>
+
+  <div class="card" onclick="selectCard(this)">
+    <div class="icon movie"><i class="fa fa-film"></i></div>
+    <h2>Movie Ticket</h2>
+    <p>Watch latest movies</p>
+  </div>
+
+  <div class="card" onclick="selectCard(this)">
+    <div class="icon ipl"><i class="fa fa-baseball-ball"></i></div>
+    <h2>IPL Ticket</h2>
+    <p>Enjoy cricket matches</p>
+  </div>
+
+  <div class="card" onclick="selectCard(this)">
+    <div class="icon train"><i class="fa fa-train"></i></div>
+    <h2>Train Ticket</h2>
+    <p>Travel across cities</p>
+  </div>
+
+  <div class="card" onclick="selectCard(this)">
+    <div class="icon flight"><i class="fa fa-plane"></i></div>
+    <h2>Flight Ticket</h2>
+    <p>Book your flights</p>
+  </div>
+
+</div>
+
+<script>
+function selectCard(card){
+  document.querySelectorAll('.card').forEach(c=>{
+    c.classList.remove('active');
+  });
+
+  card.classList.add('active');
+}
+</script>
+
+</body>
+</html>
